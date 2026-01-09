@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>EventMaster Mobile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* Mobile optimization tweaks */
+      body {
+        -webkit-tap-highlight-color: transparent;
+        overscroll-behavior-y: none;
+      }
+      /* Hide scrollbar for clean horizontal scrolling */
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+
+      @media print {
+        @page {
+            margin: 1cm;
+            size: auto;
+        }
+
+        /* 1. Reset Root and Body */
+        html, body {
+            height: auto !important;
+            min-height: 100% !important;
+            width: 100% !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            overflow: visible !important;
+            background-color: white !important;
+            font-family: sans-serif !important;
+        }
+
+        /* 2. Hide the main app completely */
+        #root {
+            display: none !important;
+        }
+
+        /* 3. Style the Portal explicitly */
+        #print-portal-root {
+            display: block !important;
+            position: relative !important;
+            top: 0 !important;
+            left: 0 !important;
+            width: 100% !important;
+            height: auto !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            overflow: visible !important;
+            background: white !important;
+            z-index: 9999 !important;
+        }
+
+        /* 4. Reset layout containers inside portal */
+        #print-scroll-container,
+        #print-card-container {
+            display: block !important;
+            position: static !important;
+            height: auto !important;
+            width: 100% !important;
+            overflow: visible !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            border: none !important;
+            box-shadow: none !important;
+        }
+
+        /* 5. Table Styling */
+        table {
+            width: 100% !important;
+            border-collapse: collapse !important;
+            table-layout: auto !important;
+        }
+        
+        thead { display: table-header-group !important; }
+        tbody { display: table-row-group !important; }
+        tr { page-break-inside: avoid !important; break-inside: avoid !important; }
+        
+        th, td {
+            border: 1px solid #000 !important;
+            padding: 4px 8px !important;
+            font-size: 11pt !important;
+            color: black !important;
+            background: transparent !important;
+        }
+
+        /* 6. Hide interactive elements & Helpers */
+        .print-hidden, 
+        button, 
+        input, 
+        select,
+        textarea { 
+            display: none !important; 
+        }
+        
+        /* 7. Force visibility of our replacement spans */
+        /* Overrides Tailwind .hidden class */
+        #print-portal-root .hidden { 
+            display: inline !important; 
+        }
+        
+        /* 8. Utility Resets */
+        * {
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom": "https://esm.sh/react-dom@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+    "@supabase/supabase-js": "https://esm.sh/@supabase/supabase-js@2",
+    "jspdf": "https://esm.sh/jspdf@2.5.1",
+    "jspdf-autotable": "https://esm.sh/jspdf-autotable@3.8.2",
+    "vite": "https://esm.sh/vite@^7.3.1",
+    "@vitejs/plugin-react": "https://esm.sh/@vitejs/plugin-react@^5.1.2"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-gray-50 text-slate-900">
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>

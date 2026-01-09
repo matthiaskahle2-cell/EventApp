@@ -1,0 +1,5 @@
+{
+  "name": "EventMaster Mobile",
+  "description": "Eine mobile Web-App zur Verwaltung von Gruppen, Personal und Arbeitsabläufen bei Veranstaltungen mit Konflikterkennung.",
+  "requestFramePermissions": []
+}
